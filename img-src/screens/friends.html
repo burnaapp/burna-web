@@ -3,37 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Friends</title>
-<!-- SportFriendsView: the search field in the top bar, then FRIENDS with each friend's rank mark and latest workout (SportStatus). -->
+<!-- The Friends tab. A capture of the app with sample players, in the site's bezel. To update it, replace the file in img-src/captures. -->
 <link rel="stylesheet" href="phone.css">
-<style>
-  .search { flex: 1; height: 44px; padding: 0 14px; border-radius: 99px; background: var(--card); display: flex; align-items: center; font-size: 16px; color: var(--muted); }
-  .list { position: absolute; top: 119px; left: 22px; right: 22px; }
-  .h { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--muted); padding: 22px 0 4px; }
-  .p { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: .5px solid rgba(58,58,64,.5); }
-  .p .av { width: 42px; height: 42px; border-radius: 50%; }
-  .p .mk { width: 26px; }
-  .p b { display: block; font-size: 16px; font-weight: 600; }
-  .p p { margin-top: 2px; font-size: 12px; color: var(--muted); }
-</style>
 </head>
 <body>
 <div class="device"><div class="screen">
+  <img class="shot" src="../captures/friends.png" alt="">
   <div class="status"><span class="time">9:41</span></div><div class="island"></div>
-  <div class="topbar"><div class="search b">Search friends...</div></div>
-
-  <div class="list">
-    <p class="h bs">FRIENDS · 9</p>
-    <div class="p"><img class="av" src="../../avatars/01.jpg" alt=""><img class="mk" src="../../img/marks/beast-3.svg" alt=""><span><b class="bs">Priya</b><p class="b">Ran · 2h ago</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/02.jpg" alt=""><img class="mk" src="../../img/marks/athlete-4.svg" alt=""><span><b class="bs">Marcus</b><p class="b">Rode · 5h ago</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/04.jpg" alt=""><img class="mk" src="../../img/marks/athlete-2.svg" alt=""><span><b class="bs">Jess</b><p class="b">Lifted · yesterday</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/00.jpg" alt=""><img class="mk" src="../../img/marks/grinder-3.svg" alt=""><span><b class="bs">Devon</b><p class="b">Swam · just now</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/03.jpg" alt=""><img class="mk" src="../../img/marks/charger-4.svg" alt=""><span><b class="bs">Sam</b><p class="b">Did yoga · 12m ago</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/09.jpg" alt=""><img class="mk" src="../../img/marks/grinder-1.svg" alt=""><span><b class="bs">Rowan</b><p class="b">Rowed · 2d ago</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/08.jpg" alt=""><img class="mk" src="../../img/marks/mover-5.svg" alt=""><span><b class="bs">Nadia</b><p class="b">Walked · 3h ago</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/13.jpg" alt=""><img class="mk" src="../../img/marks/charger-2.svg" alt=""><span><b class="bs">Theo</b><p class="b">Boxed · yesterday</p></span></div>
-    <div class="p"><img class="av" src="../../avatars/10.jpg" alt=""><img class="mk" src="../../img/marks/rookie-3.svg" alt=""><span><b class="bs">Lena</b><p class="b">Hiked · 4d ago</p></span></div>
-  </div>
   <div class="home-bar"></div>
 </div></div>
+<script>if (location.search === '?bare') document.body.className = 'bare';</script>
 </body>
 </html>

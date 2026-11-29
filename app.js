@@ -191,13 +191,13 @@
   if (lanes2) {
     var DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
     var folks = [
-      { n: 'PRIYA', c: '#D32CE6', end: 61, curve: [4, 12, 20, 34, 42, 55, 61] }, { n: 'MARCUS', c: '#EB4B4B', end: 57, curve: [10, 18, 27, 33, 44, 50, 57] },
-      { n: 'JESS', c: '#8847FF', end: 66, curve: [2, 6, 15, 30, 44, 58, 66] }, { n: 'YOU', c: '#FAFC4D', end: 52, curve: [8, 14, 22, 29, 37, 45, 52] }
+      { n: 'LEO', a: '02', c: '#D32CE6', end: 61, curve: [4, 12, 20, 34, 42, 55, 61] }, { n: 'MAYA', a: '03', c: '#EB4B4B', end: 57, curve: [10, 18, 27, 33, 44, 50, 57] },
+      { n: 'NOAH', a: '10', c: '#8847FF', end: 66, curve: [2, 6, 15, 30, 44, 58, 66] }, { n: 'YOU', a: '11', c: '#FAFC4D', end: 52, curve: [8, 14, 22, 29, 37, 45, 52] }
     ];
     var MAX = 70;
     folks.forEach(function (f) {
       var row = document.createElement('div'); row.className = 'lane2';
-      row.innerHTML = '<span class="nm">' + f.n + '</span><div class="trk"><div class="fill"></div><div class="av" style="--c:' + f.c + '">' + f.n[0] + '</div></div><span class="ef">0</span>';
+      row.innerHTML = '<span class="nm">' + f.n + '</span><div class="trk"><div class="fill"></div><div class="av" style="--c:' + f.c + '"><img src="avatars/' + f.a + '.jpg" alt=""></div></div><span class="ef">0</span>';
       row.style.setProperty('--c', f.c); lanes2.appendChild(row); f.row = row;
     });
     var at = function (f, t) { // t in 0..6 days, linear between the daily totals
