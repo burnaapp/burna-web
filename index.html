@@ -26,7 +26,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Barlow-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="home.css?v=4">
 <script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.burnaReady)document.documentElement.classList.remove('js')})</script>
 </head>
 <body class="home">
@@ -35,81 +36,168 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Burna home"><img src="img/logo.svg?v=2" alt="" width="15" height="30"><span>BURNA</span></a>
-    <nav class="nav-links" aria-label="Sections"><a href="#effort">Effort</a><a href="#ranks">Ranks</a><a href="#friends">Friends</a><a href="#titles">Rewards</a></nav>
+    <nav class="nav-links" aria-label="Sections"><a href="#how">How it works</a><a href="#effort">Effort</a><a href="#ranks">Ranks</a><a href="#friends">Friends</a><a href="#titles">Rewards</a></nav>
     <a class="btn btn-sm" href="https://apps.apple.com/us/app/burna/id6826509642">Get the app</a>
   </div>
 </header>
 
 <main id="main">
   <section class="hero">
-    <div class="wrap stage">
-      <img class="hero-logo" src="img/logo.svg?v=2" alt="Burna" width="64" height="128">
-      <h1><span>One league.</span> <span class="y">Every week.</span></h1>
-      <p class="sub">Your Apple Health workouts, ranked weekly. Join any time.</p>
-      <div class="actions"><a class="store" href="https://apps.apple.com/us/app/burna/id6826509642"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></div>
-      <p class="live" id="live">A new league every Sunday, 3 AM Pacific</p>
-      <figure class="shot big"><img src="img/screen-board.webp" width="413" height="872" fetchpriority="high" alt="The Burna home screen: this week's leaderboard with 48 players. Priya, Marcus and Jess hold the top three; your row, 14th with 1,250 effort, is highlighted, and the week ends in 1 day 17 hours."></figure>
-    </div>
-  </section>
-
-  <section class="scene" id="effort">
-    <div class="wrap stage">
-      <h2>Every workout <span class="y">counts.</span></h2>
-      <p class="sub">Your body weight never leaves your phone.</p>
-      <div class="effort-grid">
-        <div class="diagram reveal" role="group" aria-label="Active calories and body weight go in, effort comes out">
-          <div class="inputs">
-            <div class="node"><b>Calories</b></div>
-            <span class="plus" aria-hidden="true">+</span>
-            <div class="node"><b>Body weight</b><small>stays on phone</small></div>
-          </div>
-          <svg class="arrow" viewBox="0 0 24 48" width="24" height="48" aria-hidden="true"><path d="M12 0v40M4 32l8 10 8-10" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="node out"><b>Effort</b><small>only this is sent</small></div>
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="pill" id="live">A new league every Sunday, 3 AM Pacific</p>
+        <h1><span>One league.</span> <span class="y">Every week.</span></h1>
+        <p class="lead">Your workouts, ranked against everyone else's. Play on your Apple Watch, Garmin or Fitbit. Finish high, climb the ranks.</p>
+        <div class="cta-row">
+          <a class="store" href="https://apps.apple.com/us/app/burna/id6826509642"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+          <a class="link-arrow" href="#how">See how it works</a>
         </div>
-        <figure class="shot"><img src="img/screen-effort.webp" width="413" height="872" loading="lazy" decoding="async" alt="The How Effort Works sheet: active calories and your body weight go in, effort comes out. Harder scores more, and every workout in the week adds up."></figure>
+        <div class="hero-stats"><div><b>7</b><span>Ranks</span></div><div><b>Weekly</b><span>Fresh start</span></div><div><b class="fit">Free</b><span>No ads</span></div></div>
+      </div>
+      <div class="hero-stage" id="stage">
+        <div class="wall-word" id="wallword" aria-hidden="true">ATHLETE</div>
+        <div class="wall-badge" id="wallbadge" aria-hidden="true"><img src="img/ranks/rookie.svg" alt="" width="56" height="54"><img src="img/ranks/mover.svg" alt="" width="56" height="54"><img src="img/ranks/charger.svg" alt="" width="56" height="54"><img src="img/ranks/grinder.svg" alt="" width="56" height="54"><img src="img/ranks/athlete.svg" alt="" width="56" height="54" class="on"><img src="img/ranks/beast.svg" alt="" width="56" height="54"><img src="img/ranks/burna.svg" alt="" width="56" height="54"></div>
+        <div class="wall-name" aria-hidden="true"><b id="wallname">ATHLETE</b><small>Rank up</small></div>
+        <div class="hero-phone" id="phone"><img src="img/screen-board.webp" width="413" height="872" fetchpriority="high" alt="The Burna home screen: this week's leaderboard with 48 players. Priya, Marcus and Jess hold the top three places."></div>
       </div>
     </div>
   </section>
 
-  <section class="scene" id="ranks">
-    <div class="wrap stage">
-      <h2>Climb <span class="y">the ranks.</span></h2>
-      <p class="sub">Seven ranks. Five steps each.</p>
-      <ol class="stairs reveal" aria-label="Ranks, lowest to highest, ROOKIE to BURNA">
-<li style="--c:var(--rookie);--i:0"><img src="img/ranks/rookie.svg" alt="" width="56" height="54" loading="lazy"><b>ROOKIE</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--mover);--i:1"><img src="img/ranks/mover.svg" alt="" width="56" height="54" loading="lazy"><b>MOVER</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--charger);--i:2"><img src="img/ranks/charger.svg" alt="" width="56" height="54" loading="lazy"><b>CHARGER</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--grinder);--i:3"><img src="img/ranks/grinder.svg" alt="" width="56" height="54" loading="lazy"><b>GRINDER</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--athlete);--i:4"><img src="img/ranks/athlete.svg" alt="" width="56" height="54" loading="lazy"><b>ATHLETE</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--beast);--i:5"><img src="img/ranks/beast.svg" alt="" width="56" height="54" loading="lazy"><b>BEAST</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-<li style="--c:var(--burna);--i:6"><img src="img/ranks/burna.svg" alt="" width="56" height="54" loading="lazy"><b>BURNA</b></li>
-      </ol>
-      <p class="cap">Steps I to V, then the next rank.</p>
-      <figure class="shot"><img src="img/screen-rankup.webp" width="413" height="872" loading="lazy" decoding="async" alt="The rank-up screen: RANK UP over the magenta ATHLETE badge with two stars, and the new rank, ATHLETE II."></figure>
-    </div>
-  </section>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span><b>PRIYA</b> <em>+14.2</em> RUN</span><span><b>MARCUS</b> RANKED UP TO ATHLETE</span><span><b>JESS</b> <em>+9.8</em> RIDE</span><span><b>NEW LEAGUE</b> EVERY SUNDAY 3 AM PACIFIC</span><span><b>DANI</b> <em>+11.5</em> STRENGTH</span><span><b>THEO</b> UNLOCKED IRON LUNGS</span><span><b>AMARA</b> <em>+16.1</em> HIKE</span><span><b>ONE LEAGUE</b> EVERY WEEK</span><span><b>PRIYA</b> <em>+14.2</em> RUN</span><span><b>MARCUS</b> RANKED UP TO ATHLETE</span><span><b>JESS</b> <em>+9.8</em> RIDE</span><span><b>NEW LEAGUE</b> EVERY SUNDAY 3 AM PACIFIC</span><span><b>DANI</b> <em>+11.5</em> STRENGTH</span><span><b>THEO</b> UNLOCKED IRON LUNGS</span><span><b>AMARA</b> <em>+16.1</em> HIKE</span><span><b>ONE LEAGUE</b> EVERY WEEK</span></div></div>
 
-  <section class="scene" id="friends">
-    <div class="wrap stage">
-      <h2>Play with <span class="y">friends.</span></h2>
-      <p class="sub">Usernames only. Requests go both ways.</p>
-      <ul class="trio reveal">
-        <li><b>Send a request</b></li><li><b>See their latest workout</b></li><li><b>Friends board</b></li>
-      </ul>
-      <figure class="shot"><img src="img/screen-friends.webp" width="413" height="872" loading="lazy" decoding="async" alt="The Friends tab: a search field, then nine friends, each with their rank and latest workout, such as Priya, BEAST, ran 2 hours ago."></figure>
-    </div>
-  </section>
-
-  <section class="scene" id="titles">
-    <div class="wrap stage">
-      <h2>Unlock <span class="y">rewards.</span></h2>
-      <p class="sub">For show only. Never changes your score.</p>
-      <ul class="chips reveal" aria-label="Example titles"><li style="--c:#6EBEFF">IRON LUNGS</li><li style="--c:#2F80FF">UNTOUCHABLE</li><li style="--c:#EB4B4B">THE FINAL BOSS</li><li style="--c:#D32CE6">LOCKED IN</li><li style="--c:#A6FF00">ONE-SHOT WONDER</li><li style="--c:#FFDD00">FULL SEND</li></ul>
-      <div class="xp reveal" role="img" aria-label="A level bar, partly filled">
-        <span class="lvl">LEVEL 12</span><span class="bar"><i></i></span><span class="lvl">13</span>
+  <section class="how" id="how" style="--steps:4" aria-label="How Burna works">
+    <div class="pin">
+      <div class="wrap pin-grid">
+        <div class="copy">
+          <ol class="rail" aria-hidden="true"><li><i></i></li><li><i></i></li><li><i></i></li><li><i></i></li></ol>
+          <article class="step on" style="--c:#FAFC4D"><span class="n">01</span><h2>Join <span class="y">the league.</span></h2><p>Everyone plays the same week. Open the app and you are on the board. A new league starts every Sunday.</p></article>
+          <article class="step" style="--c:#A6FF00"><span class="n">02</span><h2>Every workout <span class="y">counts.</span></h2><p>Burna reads your workouts from Apple Health, so a Watch, Garmin or Fitbit all work. Calories divided by your weight is your effort.</p><ul><li>Apple Watch</li><li>Garmin</li><li>Fitbit</li><li>Anything in Health</li></ul></article>
+          <article class="step" style="--c:#D32CE6"><span class="n">03</span><h2>Climb <span class="y">the ranks.</span></h2><p>Finish high and your rank moves. Seven ranks, five steps each, up to BURNA.</p></article>
+          <article class="step" style="--c:#2F80FF"><span class="n">04</span><h2>Play with <span class="y">friends.</span></h2><p>Add friends by username, see their latest workout and race on your own board. Usernames only.</p></article>
+        </div>
+        <div class="device">
+          <div class="phone" id="shots">
+            <img class="on" src="img/screen-board.webp" width="413" height="872" alt="The home leaderboard for this week.">
+            <img src="img/screen-effort.webp" width="413" height="872" loading="lazy" alt="How effort works: active calories and your body weight go in, effort comes out.">
+            <img src="img/screen-rankup.webp" width="413" height="872" loading="lazy" alt="The rank-up screen: a new ATHLETE badge.">
+            <img src="img/screen-friends.webp" width="413" height="872" loading="lazy" alt="The Friends tab with each friend's rank and latest workout.">
+          </div>
+        </div>
       </div>
-      <p class="cap">Level up as you play.</p>
     </div>
+  </section>
+
+  <section class="scene" id="effort" style="--c:#A6FF00">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">Fair for every body</p>
+        <h2 class="big">Same effort. <span class="y">Same score.</span></h2>
+        <p class="lead">A bigger body burns more calories doing the same session. Burna divides that out, so a lighter and a heavier player can compete. Try it.</p>
+      </div>
+      <div class="calc rise" id="calc">
+        <div class="calc-panel">
+          <div class="presets" role="group" aria-label="Example workouts">
+            <button type="button" data-k="420" aria-pressed="false">30 min run</button>
+            <button type="button" data-k="650" aria-pressed="true">Strength</button>
+            <button type="button" data-k="900" aria-pressed="false">Long ride</button>
+            <button type="button" data-k="1100" aria-pressed="false">Hike</button>
+          </div>
+          <div class="calc-body">
+            <div class="sliders">
+              <div class="sl"><label for="kcal">Active calories <b><span id="kcalv">650</span><small>KCAL</small></b></label><input id="kcal" type="range" min="50" max="1400" step="10" value="650"></div>
+              <div class="sl"><label for="kg">Body weight <b><span id="kgv">70</span><small>KG</small></b></label><input id="kg" type="range" min="40" max="140" step="1" value="70"></div>
+            </div>
+            <div class="result"><small>Your effort</small><b id="effv">9.3</b><span>calories per kilogram</span></div>
+          </div>
+        </div>
+        <div class="compare" aria-live="polite">
+          <div class="who"><h3><span>Lighter player</span><b id="w1">55 kg</b></h3><div class="bars"><div><span>Calories</span><i id="b1c"></i><em id="n1c"></em></div><div><span>Effort</span><i id="b1e"></i><em id="n1e"></em></div></div></div>
+          <div class="who"><h3><span>Heavier player</span><b id="w2">95 kg</b></h3><div class="bars"><div><span>Calories</span><i id="b2c"></i><em id="n2c"></em></div><div><span>Effort</span><i id="b2e"></i><em id="n2e"></em></div></div></div>
+        </div>
+        <p class="note">Both do the same session. Calories differ, effort comes out close. Nobody else ever sees your weight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene rankup" id="rankup" style="--c:#8847FF">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">The moment</p>
+        <h2 class="big">Finish high. <span class="y">Rank up.</span></h2>
+        <p class="lead">Place well in a week and your rating moves. Enough of it and you step up.</p>
+      </div>
+      <div class="ru-stage rise" id="ru" aria-hidden="true">
+        <div class="ru-ring"></div><div class="ru-ring r2"></div>
+        <div class="ru-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="ru-badges"><img class="from" src="img/ranks/charger.svg" alt="" width="56" height="54"><img class="to" src="img/ranks/grinder.svg" alt="" width="56" height="54"></div>
+        <div class="ru-text"><small>RANK UP</small><b class="ru-name">CHARGER</b></div>
+        <div class="ru-stars"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene ranks" id="ranks">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">Seven ranks. Five steps each.</p>
+        <h2 class="big">Climb <span class="y">the ranks.</span></h2>
+      </div>
+      <div class="rank-show rise" aria-live="polite">
+        <div class="badge" id="rbadge"><img src="img/ranks/rookie.svg" alt="" width="56" height="54"><img src="img/ranks/mover.svg" alt="" width="56" height="54"><img src="img/ranks/charger.svg" alt="" width="56" height="54"><img src="img/ranks/grinder.svg" alt="" width="56" height="54"><img src="img/ranks/athlete.svg" alt="" width="56" height="54" class="on"><img src="img/ranks/beast.svg" alt="" width="56" height="54"><img src="img/ranks/burna.svg" alt="" width="56" height="54"></div>
+        <div class="rank-name" id="rname">ATHLETE</div>
+        <p class="rank-line" id="rline">Near the top of the pack.</p>
+        <div class="stars" id="rstars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="ladder-bar rise" id="ladder" role="group" aria-label="Choose a rank"><button type="button" style="--c2:#6EBEFF;--i:0" data-i="0" aria-pressed="false">ROOKIE</button><button type="button" style="--c2:#2F80FF;--i:1" data-i="1" aria-pressed="false">MOVER</button><button type="button" style="--c2:#2EA854;--i:2" data-i="2" aria-pressed="false">CHARGER</button><button type="button" style="--c2:#8847FF;--i:3" data-i="3" aria-pressed="false">GRINDER</button><button type="button" style="--c2:#D32CE6;--i:4" data-i="4" aria-pressed="true">ATHLETE</button><button type="button" style="--c2:#EB4B4B;--i:5" data-i="5" aria-pressed="false">BEAST</button><button type="button" style="--c2:#FFDD00;--i:6" data-i="6" aria-pressed="false">BURNA</button></div>
+    </div>
+  </section>
+
+  <section class="scene devices" id="devices" style="--c:#2EA854">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">Wear anything</p>
+        <h2 class="big">Your watch. <span class="y">Your league.</span></h2>
+        <p class="lead">Burna reads workouts from Apple Health. Apple Watch writes there on its own. Garmin and Fitbit send theirs through their own apps.</p>
+      </div>
+      <div class="flow rise" id="flow">
+        <ul class="srcs">
+          <li style="--c:#fff"><b>Apple Watch</b><small>Straight to Health</small></li>
+          <li style="--c:#6EBEFF"><b>Garmin</b><small>Via Garmin Connect</small></li>
+          <li style="--c:#A6FF00"><b>Fitbit</b><small>Via the Fitbit app</small></li>
+          <li style="--c:#FAFC4D"><b>Anything else</b><small>That syncs to Health</small></li>
+        </ul>
+        <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="hub"><img src="img/works-with-apple-health.png" alt="Works with Apple Health" width="159" height="44" loading="lazy"></div>
+        <div class="pipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="dest"><img src="img/logo.svg?v=2" alt="" width="30" height="60"><b>BURNA</b><small>Effort, ranked</small></div>
+      </div>
+      <p class="note">A workout counts once it has calories. Hand-typed workouts do not count.</p>
+    </div>
+  </section>
+
+  <section class="scene friends" id="friends" style="--c:#2F80FF">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">Better together</p>
+        <h2 class="big">Race your <span class="y">friends.</span></h2>
+        <p class="lead">Add friends by username and see their latest workout. Everyone plays the same week, so you are always racing.</p>
+      </div>
+      <div class="race rise" id="race" role="img" aria-label="A sample race: four players earn effort over a week and swap the lead.">
+        <div class="race-top"><span>Sample week</span><b id="racetime">MON</b></div>
+        <div class="lanes2" id="lanes2"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="titles" style="--c:#FFDD00">
+    <div class="wrap scene-head rise">
+      <p class="kicker">For show only. Never changes your score.</p>
+      <h2 class="big">Unlock <span class="y">rewards.</span></h2>
+      <p class="lead">Earn titles and level up as you play. Wear one next to your name.</p>
+    </div>
+    <div class="lanes rise" aria-label="Example titles"><div class="lane"><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span></div><div class="lane rev"><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span><span style="--c:#D32CE6">LOCKED IN</span><span style="--c:#A6FF00">ONE-SHOT WONDER</span><span style="--c:#FFDD00">FULL SEND</span><span style="--c:#6EBEFF">IRON LUNGS</span><span style="--c:#2F80FF">UNTOUCHABLE</span><span style="--c:#EB4B4B">THE FINAL BOSS</span></div></div>
+    <div class="wrap"><div class="levelcard rise" id="level"><div class="top"><span>LEVEL</span><b id="lvl">12</b></div><div class="meter"><i id="lmeter"></i></div><p>Level up as you play.</p></div></div>
   </section>
 
   <section class="trust" aria-label="Good to know">
@@ -120,10 +208,12 @@
     </div>
   </section>
 
-  <section class="scene get" id="get">
-    <div class="wrap stage">
-      <h2>Get <span class="y">Burna.</span></h2>
-      <div class="actions"><a class="store" href="https://apps.apple.com/us/app/burna/id6826509642"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54" loading="lazy"></a></div>
+  <section class="final" id="get">
+    <div class="word" aria-hidden="true">BURNA</div>
+    <div class="wrap rise">
+      <h2>Your week <span class="y">starts now.</span></h2>
+      <p class="sub">Free on the App Store. Join any time.</p>
+      <div class="cta-row"><a class="store" href="https://apps.apple.com/us/app/burna/id6826509642"><img src="img/app-store-badge.svg" alt="Download on the App Store" width="162" height="54" loading="lazy"></a></div>
     </div>
   </section>
 </main>
@@ -136,6 +226,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=21" defer></script>
+<script src="app.js?v=24" defer></script>
 </body>
 </html>
