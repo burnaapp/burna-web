@@ -34,19 +34,25 @@
   .thead { margin-top: 8px; display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px 8px; border-bottom: 1px solid var(--line); }
   .thead span { font-size: 11px; font-weight: 600; letter-spacing: 2px; color: var(--muted); }
   .thead em { font-style: normal; font-size: 9px; font-weight: 600; letter-spacing: 1.4px; color: var(--muted); }
-  .row { display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-bottom: .5px solid var(--line); }
-  .row .n { width: 34px; font-size: 18px; color: var(--muted); }
-  .row .nm { display: flex; align-items: baseline; gap: 8px; flex: 1; min-width: 0; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: .5px solid var(--line); }
+  .row .n { width: 28px; font-size: 18px; color: var(--muted); }
+  .row .nm { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
   .row .nm b { font-size: 20px; white-space: nowrap; }
+  .av { width: 30px; height: 30px; border-radius: 50%; display: block; }
+  .mk { width: 22px; height: 22px; display: block; }
   .row .nm small { font-size: 10px; font-weight: 600; letter-spacing: 1.4px; }
   .row .e { font-size: 22px; color: var(--fitness); }
   .chev { font: 700 13px/1 system-ui, sans-serif; color: var(--muted); }
-  .g1 { color: var(--gold) !important; text-shadow: 0 0 5px rgba(255,199,51,.65); }
-  .g2 { color: var(--silver) !important; text-shadow: 0 0 5px rgba(199,204,214,.65); }
-  .g3 { color: var(--bronze) !important; text-shadow: 0 0 5px rgba(204,128,51,.65); }
+  .row .n.medal { height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); font-size: 17px; }
+  .g1 { background: var(--gold); }
+  .g2 { background: var(--silver); }
+  .g3 { background: var(--bronze); }
   .more { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--muted); border-bottom: .5px solid var(--line); }
-  .me { display: flex; align-items: center; gap: 14px; padding: 20px 8px; background: rgba(255,255,255,.18); }
-  .me .n { width: 66px; font-size: 48px; line-height: 1; }
+  .me { display: flex; align-items: center; gap: 12px; padding: 16px 8px; background: rgba(255,255,255,.18); }
+  .face { position: relative; width: 52px; height: 52px; }
+  .face .av { width: 52px; height: 52px; }
+  .face .mk { position: absolute; right: -8px; bottom: -6px; width: 26px; height: 26px; }
+  .me .n { width: 50px; font-size: 48px; line-height: 1; }
   .me .who { flex: 1; }
   .me .who b { display: block; font-size: 30px; line-height: 1.05; }
   .me .who small { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; color: var(--grinder); }
@@ -54,7 +60,7 @@
   .foot { margin-top: auto; display: flex; align-items: center; padding: 0 8px; gap: 8px; }
   .foot small { font-size: 12px; font-weight: 600; letter-spacing: 1.8px; color: var(--muted); }
   .foot b { font-size: 28px; color: var(--yellow); }
-  .quit { margin-left: auto; min-height: 44px; padding: 0 16px; display: grid; place-items: center; border: 1.5px solid var(--down); border-radius: 99px; color: var(--down); font-size: 20px; letter-spacing: 2px; }
+  .quit { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--down); color: var(--ink); font: 900 20px/1 system-ui, sans-serif; }
 </style>
 </head>
 <body>
@@ -85,15 +91,15 @@
     <div class="board">
       <div class="toggle bs"><span class="sel">GLOBAL</span><span>FRIENDS</span></div>
       <div class="thead bs"><span>PLAYERS · 48</span><em>EFFORT</em></div>
-      <div class="row"><span class="n d g1">1</span><span class="nm"><b class="d">PRIYA</b><small class="bs" style="color:var(--beast)">BEAST</small></span><span class="e d">2,940</span><span class="chev">&#x203A;</span></div>
-      <div class="row"><span class="n d g2">2</span><span class="nm"><b class="d">MARCUS</b><small class="bs" style="color:var(--athlete)">ATHLETE</small></span><span class="e d">2,615</span><span class="chev">&#x203A;</span></div>
-      <div class="row"><span class="n d g3">3</span><span class="nm"><b class="d">JESS</b><small class="bs" style="color:var(--athlete)">ATHLETE</small></span><span class="e d">2,402</span><span class="chev">&#x203A;</span></div>
+      <div class="row"><span class="n d medal g1">1</span><img class="av" src="../../avatars/01.jpg" alt=""><img class="mk" src="../../img/ranks/beast.svg" alt=""><span class="nm"><b class="d">PRIYA</b><small class="bs" style="color:var(--beast)">BEAST</small></span><span class="e d">2,940</span><span class="chev">&#x203A;</span></div>
+      <div class="row"><span class="n d medal g2">2</span><img class="av" src="../../avatars/02.jpg" alt=""><img class="mk" src="../../img/ranks/athlete.svg" alt=""><span class="nm"><b class="d">MARCUS</b><small class="bs" style="color:var(--athlete)">ATHLETE</small></span><span class="e d">2,615</span><span class="chev">&#x203A;</span></div>
+      <div class="row"><span class="n d medal g3">3</span><img class="av" src="../../avatars/04.jpg" alt=""><img class="mk" src="../../img/ranks/athlete.svg" alt=""><span class="nm"><b class="d">JESS</b><small class="bs" style="color:var(--athlete)">ATHLETE</small></span><span class="e d">2,402</span><span class="chev">&#x203A;</span></div>
       <div class="more bs">SEE FULL LEADERBOARD <span class="chev" style="font-size:11px">&#x203A;</span></div>
-      <div class="row"><span class="n d">13</span><span class="nm"><b class="d">DEVON</b><small class="bs" style="color:var(--grinder)">GRINDER</small></span><span class="e d">1,318</span><span class="chev">&#x203A;</span></div>
-      <div class="me"><span class="n d">14</span><span class="who"><b class="d">ALEX</b><small class="bs">GRINDER</small></span><span class="e d">1,250</span><span class="chev">&#x203A;</span></div>
-      <div class="row"><span class="n d">15</span><span class="nm"><b class="d">SAM</b><small class="bs" style="color:var(--charger)">CHARGER</small></span><span class="e d">1,204</span><span class="chev">&#x203A;</span></div>
-      <div class="row" style="border-bottom:0"><span class="n d">16</span><span class="nm"><b class="d">ROWAN</b><small class="bs" style="color:var(--grinder)">GRINDER</small></span><span class="e d">1,147</span><span class="chev">&#x203A;</span></div>
-      <div class="foot"><small class="bs">ENDS IN</small><b class="d">1D 17H</b><span class="quit d">QUIT</span></div>
+      <div class="row"><span class="n d">13</span><img class="av" src="../../avatars/00.jpg" alt=""><img class="mk" src="../../img/ranks/grinder.svg" alt=""><span class="nm"><b class="d">DEVON</b><small class="bs" style="color:var(--grinder)">GRINDER</small></span><span class="e d">1,318</span><span class="chev">&#x203A;</span></div>
+      <div class="me"><span class="n d">14</span><span class="face"><img class="av" src="../../avatars/11.jpg" alt=""><img class="mk" src="../../img/ranks/grinder.svg" alt=""></span><span class="who"><b class="d">ALEX</b><small class="bs">GRINDER</small></span><span class="e d">1,250</span><span class="chev">&#x203A;</span></div>
+      <div class="row"><span class="n d">15</span><img class="av" src="../../avatars/03.jpg" alt=""><img class="mk" src="../../img/ranks/charger.svg" alt=""><span class="nm"><b class="d">SAM</b><small class="bs" style="color:var(--charger)">CHARGER</small></span><span class="e d">1,204</span><span class="chev">&#x203A;</span></div>
+      <div class="row" style="border-bottom:0"><span class="n d">16</span><img class="av" src="../../avatars/09.jpg" alt=""><img class="mk" src="../../img/ranks/grinder.svg" alt=""><span class="nm"><b class="d">ROWAN</b><small class="bs" style="color:var(--grinder)">GRINDER</small></span><span class="e d">1,147</span><span class="chev">&#x203A;</span></div>
+      <div class="foot"><small class="bs">ENDS IN</small><b class="d">1D 17H</b><span class="quit">&#x2715;</span></div>
     </div>
   </div>
   <div class="home-bar"></div>
