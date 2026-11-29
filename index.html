@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Barlow-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=24">
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=5">
 <script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.burnaReady)document.documentElement.classList.remove('js')})</script>
 </head>
 <body class="home">
@@ -93,29 +93,22 @@
       <div class="scene-head rise">
         <p class="kicker">Fair for every body</p>
         <h2 class="big">Same effort. <span class="y">Same score.</span></h2>
-        <p class="lead">A bigger body burns more calories doing the same session. Burna divides that out, so a lighter and a heavier player can compete. Try it.</p>
+        <p class="lead">A bigger body burns more calories doing the same session. Burna divides that out, so a lighter and a heavier player compete on equal terms. Watch.</p>
       </div>
-      <div class="calc rise" id="calc">
-        <div class="calc-panel">
-          <div class="presets" role="group" aria-label="Example workouts">
-            <button type="button" data-k="420" aria-pressed="false">30 min run</button>
-            <button type="button" data-k="650" aria-pressed="true">Strength</button>
-            <button type="button" data-k="900" aria-pressed="false">Long ride</button>
-            <button type="button" data-k="1100" aria-pressed="false">Hike</button>
-          </div>
-          <div class="calc-body">
-            <div class="sliders">
-              <div class="sl"><label for="kcal">Active calories <b><span id="kcalv">650</span><small>KCAL</small></b></label><input id="kcal" type="range" min="50" max="1400" step="10" value="650"></div>
-              <div class="sl"><label for="kg">Body weight <b><span id="kgv">70</span><small>KG</small></b></label><input id="kg" type="range" min="40" max="140" step="1" value="70"></div>
-            </div>
-            <div class="result"><small>Your effort</small><b id="effv">9.3</b><span>calories per kilogram</span></div>
-          </div>
+      <div class="demo rise" id="demo" role="img" aria-label="A sample session for a lighter and a heavier player. Calories differ, but dividing by weight gives nearly the same effort.">
+        <div class="demo-top"><span class="chip" id="dsess">30 MIN RUN</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="duo">
+          <div class="pl" id="p1" style="--w:55"><h3>Lighter player</h3><span class="kg">55 KG</span>
+            <div class="cal"><small>Calories</small><i><u></u></i><b>0</b></div>
+            <div class="by">÷ 55 kg</div>
+            <div class="eff"><small>Effort</small><b>0.0</b></div></div>
+          <div class="pl" id="p2" style="--w:95"><h3>Heavier player</h3><span class="kg">95 KG</span>
+            <div class="cal"><small>Calories</small><i><u></u></i><b>0</b></div>
+            <div class="by">÷ 95 kg</div>
+            <div class="eff"><small>Effort</small><b>0.0</b></div></div>
         </div>
-        <div class="compare" aria-live="polite">
-          <div class="who"><h3><span>Lighter player</span><b id="w1">55 kg</b></h3><div class="bars"><div><span>Calories</span><i id="b1c"></i><em id="n1c"></em></div><div><span>Effort</span><i id="b1e"></i><em id="n1e"></em></div></div></div>
-          <div class="who"><h3><span>Heavier player</span><b id="w2">95 kg</b></h3><div class="bars"><div><span>Calories</span><i id="b2c"></i><em id="n2c"></em></div><div><span>Effort</span><i id="b2e"></i><em id="n2e"></em></div></div></div>
-        </div>
-        <p class="note">Both do the same session. Calories differ, effort comes out close. Nobody else ever sees your weight.</p>
+        <p class="verdict" id="dverdict">Same session. Different calories. Same effort.</p>
+        <p class="note">Sample players and numbers. Nobody else ever sees your weight.</p>
       </div>
     </div>
   </section>
@@ -226,6 +219,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=24" defer></script>
+<script src="app.js?v=25" defer></script>
 </body>
 </html>

@@ -89,30 +89,42 @@
     update();
   }
 
-  // ---- The effort calculator: calories over weight, and the same session for a lighter and a heavier player.
-  var kcal = $('kcal'), kg = $('kg');
-  if (kcal && kg) {
-    var presets = document.querySelectorAll('.presets button');
-    var out = function (id, v) { $(id).textContent = v; };
-    var calc = function () {
-      var k = +kcal.value, w = +kg.value, eff = k / w;
-      out('kcalv', k); out('kgv', w); out('effv', eff.toFixed(1));
-      [kcal, kg].forEach(function (s) { s.style.setProperty('--p', (s.value - s.min) / (s.max - s.min) * 100 + '%'); });
-      // The same session for two other bodies: calories scale with weight, effort barely moves.
-      var lo = 55, hi = 95, kl = Math.round(k * lo / w), kh = Math.round(k * hi / w), top = Math.max(kl, kh, 1);
-      var bar = function (id, nid, v, max, text, color) { var el = $(id); el.style.setProperty('--w', v / max * 100 + '%'); el.style.setProperty('--b', color); out(nid, text); };
-      bar('b1c', 'n1c', kl, top, kl, '#8C8C93'); bar('b2c', 'n2c', kh, top, kh, '#8C8C93');
-      bar('b1e', 'n1e', kl / lo, eff * 1.1, (kl / lo).toFixed(1), '#A6FF00'); bar('b2e', 'n2e', kh / hi, eff * 1.1, (kh / hi).toFixed(1), '#A6FF00');
+  // ---- The effort demo plays by itself: the same session for a lighter and a heavier player, calories differ, effort comes out close.
+  var demo = $('demo');
+  if (demo) {
+    var SESS = [
+      ['30 MIN RUN', [407, 690], [7.4, 7.3]], ['60 MIN RIDE', [500, 850], [9.1, 8.9]], ['45 MIN STRENGTH', [253, 437], [4.6, 4.6]]
+    ], KG = [55, 95], MAXK = 900, si = 0, timers = [];
+    var P = [$('p1'), $('p2')], dots = demo.querySelectorAll('.dots i');
+    var tween = function (el, to, ms, dec) {
+      var t0 = performance.now();
+      (function f(now) { var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(f); })(t0);
     };
-    kcal.addEventListener('input', function () { presets.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); calc(); });
-    kg.addEventListener('input', calc);
-    presets.forEach(function (b) {
-      b.addEventListener('click', function () {
-        presets.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        kcal.value = b.getAttribute('data-k'); calc();
-      });
-    });
-    calc();
+    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+    var reset = function () {
+      P.forEach(function (p) { p.querySelector('.cal u').style.transition = 'none'; p.querySelector('.cal u').style.width = '0'; p.querySelector('.cal b').textContent = '0'; p.querySelector('.by').classList.remove('on'); p.querySelector('.eff').classList.remove('on'); p.querySelector('.eff b').textContent = '0.0'; });
+      $('dverdict').classList.remove('on');
+    };
+    var play = function () {
+      var S = SESS[si]; reset();
+      $('dsess').textContent = S[0]; dots.forEach(function (d, k) { d.classList.toggle('on', k === si); });
+      later(function () {
+        P.forEach(function (p, k) { var u = p.querySelector('.cal u'); u.style.transition = ''; u.style.width = S[1][k] / MAXK * 100 + '%'; tween(p.querySelector('.cal b'), S[1][k], 1500, 0); });
+      }, 450);
+      later(function () { P.forEach(function (p) { p.querySelector('.by').classList.add('on'); }); }, 2300);
+      later(function () { P.forEach(function (p, k) { p.querySelector('.eff').classList.add('on'); tween(p.querySelector('.eff b'), S[2][k], 1000, 1); }); }, 3000);
+      later(function () { $('dverdict').classList.add('on'); }, 4300);
+      later(function () { si = (si + 1) % SESS.length; play(); }, 7600);
+    };
+    var showEnd = function () {
+      var S = SESS[0]; $('dsess').textContent = S[0];
+      P.forEach(function (p, k) { p.querySelector('.cal u').style.width = S[1][k] / MAXK * 100 + '%'; p.querySelector('.cal b').textContent = S[1][k]; p.querySelector('.by').classList.add('on'); p.querySelector('.eff').classList.add('on'); p.querySelector('.eff b').textContent = S[2][k].toFixed(1); });
+      $('dverdict').classList.add('on');
+    };
+    if (reduce || !('IntersectionObserver' in window)) showEnd();
+    else new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { si = 0; play(); } else { timers.forEach(clearTimeout); timers = []; }
+    }, { threshold: .35 }).observe(demo);
   }
 
   // ---- The rank stage: pick a rank, or let it climb on its own until you do.
