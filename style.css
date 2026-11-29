@@ -19,7 +19,7 @@
   --up: #4DD973;
   --down: #FF5C5C;
   --rookie: #6EBEFF; --mover: #2F80FF; --charger: #2EA854; --grinder: #8847FF;
-  --athlete: #D32CE6; --beast: #EB4B4B; --burna: #FFDD00;
+  --athlete: #D32CE6; --beast: #EB4B4B; --burna: #FAFC4D;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: "Barlow", system-ui, -apple-system, sans-serif;
   --gutter: 20px;
@@ -192,8 +192,7 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .ladder .steps-of { margin-left: auto; font: 600 12px/1 var(--body); letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
 .ladder .athlete b { text-shadow: 0 0 5px rgba(211, 44, 230, .5); }
 .ladder .beast b { text-shadow: 0 0 4px rgba(235, 75, 75, .6), 0 0 12px rgba(235, 75, 75, .35); }
-.ladder .burna b { text-shadow: 0 0 4px rgba(255, 221, 0, .75), 0 0 12px rgba(255, 221, 0, .5), 0 0 26px rgba(255, 221, 0, .3); }
-.ladder .burna img { filter: drop-shadow(0 0 4px rgba(255, 221, 0, .6)); }
+.ladder .burna b { text-shadow: 0 0 4px rgba(250, 252, 77, .75), 0 0 12px rgba(250, 252, 77, .5), 0 0 26px rgba(250, 252, 77, .3); }
 .ladder .you { background: rgba(255, 255, 255, .12); }
 .note { margin-top: 18px; color: var(--muted); font-size: 15px; }
 #ranks .shot { --glow: rgba(211, 44, 230, .22); }

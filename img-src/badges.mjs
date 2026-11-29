@@ -5,7 +5,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const NAMES = ['ROOKIE', 'MOVER', 'CHARGER', 'GRINDER', 'ATHLETE', 'BEAST', 'BURNA'];
-const COLOR = { ROOKIE: '#6EBEFF', MOVER: '#2F80FF', CHARGER: '#2EA854', GRINDER: '#8847FF', ATHLETE: '#D32CE6', BEAST: '#EB4B4B', BURNA: '#FFDD00' };
+const COLOR = { ROOKIE: '#6EBEFF', MOVER: '#2F80FF', CHARGER: '#2EA854', GRINDER: '#8847FF', ATHLETE: '#D32CE6', BEAST: '#EB4B4B', BURNA: '#FAFC4D' };
 const FACE = '#101013';
 const f = (n) => +n.toFixed(2);
 
@@ -27,8 +27,12 @@ const gear = (ro, ri) => {
   }
   return pts;
 };
-const FLAME = 'M0 -52C6 -34 30 -20 30 10C30 34 16 48 0 48C-16 48 -30 34 -30 10C-30 -2 -24 -12 -18 -18C-16 -8 -10 -4 -6 -4C-10 -24 -6 -40 0 -52Z';
-const FLAME_INNER = 'M0 6C6 16 14 22 14 31C14 40 8 46 0 46C-8 46 -14 40 -14 31C-14 22 -6 16 0 6Z';
+// The logo's own outline, on its 180 by 360 grid: the diamond and the two ribbons under it. BURNA's badge is built from it.
+const DIAMOND = [[89.25, 0.75], [165, 207.5], [89.5, 302.25], [13.25, 207.5]];
+const UPPER = [[14, 236.25], [14, 237.25], [89.25, 331], [164.75, 237.25], [164.75, 236.25], [155.25, 236.25], [154, 237], [90.75, 316.25], [89, 317.25], [24.75, 237], [23.5, 236.25]];
+const LOWER = [[13.75, 265.25], [89, 359.75], [89.75, 359.75], [165, 265.5], [154, 265.5], [89.25, 346], [24.75, 265.5]];
+/** Spikes a side for each rank that has them: [height of the base, length]. */
+const SPIKES = { GRINDER: [[76, 50]], ATHLETE: [[63, 53], [89, 43]], BEAST: [[63, 53], [89, 43]], BURNA: [[50, 56], [76, 46], [102, 36]] };
 
 function emblem(name, c) {
   switch (name) {
@@ -44,8 +48,8 @@ function emblem(name, c) {
       return `<g transform="scale(1.05)">${poly([[-6, -48], [24, -48], [8, -12], [30, -12], [-16, 48], [-4, 6], [-28, 6]], c)}</g>`;
     case 'GRINDER': {
       const g = gear(46, 36).map(([x, y]) => `${f(x)} ${f(y)}`).join('L');
-      // The gear with a round hole (even-odd), then a small dark chevron in the hole.
-      return `<path fill="${c}" fill-rule="evenodd" d="M${g}Z M19 0A19 19 0 1 0 -19 0A19 19 0 1 0 19 0Z"/>${poly(chevron(-12, 15, 10, 8), FACE)}`;
+      // The gear with a round hole (even-odd).
+      return `<path fill="${c}" fill-rule="evenodd" d="M${g}Z M19 0A19 19 0 1 0 -19 0A19 19 0 1 0 19 0Z"/>`;
     }
     case 'ATHLETE':
       return poly([[-34, -50], [-18, -50], [-2, -8], [-18, -8]], c) + poly([[34, -50], [18, -50], [2, -8], [18, -8]], c) +
@@ -62,8 +66,6 @@ function emblem(name, c) {
       s += line([0, 22], [0, 29], FACE, 3) + line([0, 29], [-10, 35], FACE, 3) + line([0, 29], [10, 35], FACE, 3);
       return `<g transform="scale(1.05) translate(0 2)">${s}</g>`;
     }
-    case 'BURNA':
-      return `<path fill="${c}" d="${FLAME}"/><path fill="${FACE}" d="${FLAME_INNER}"/>`;
   }
   return '';
 }
@@ -76,18 +78,24 @@ export function badge(name, { step = 0, reserve = false } = {}) {
   const stars = top ? 0 : Math.min(Math.max(step, 0), 5);
   const room = (stars > 0 || reserve) && !top ? 30 : 0;
   let s = '';
-  if (tier === 4) for (const k of [-1, 1]) s += poly([[100 + k * 90, 62], [100 + k * 100, 74], [100 + k * 90, 86]], c);
-  if (tier >= 5) for (const k of [-1, 1]) for (const [yc, len] of [[50, 56], [76, 46], [102, 36]]) {
-    const x0 = 100 + k * 90, rise = len / 2;
-    s += poly([[x0, yc - 8], [x0 + k * len, yc - 8 - rise], [x0, yc + 8]], c);
+  for (const k of [-1, 1]) for (const [yc, len] of SPIKES[name] ?? []) {
+    const x0 = 100 + k * 90;
+    s += poly([[x0, yc - 8], [x0 + k * len, yc - 8 - len / 2], [x0, yc + 8]], c);
   }
-  if (tier === 6) for (const k of [-1, 1]) s += poly([[100 + k * 36, 16], [100 + k * 68, -12], [100 + k * 66, 32]], c);
-  if (tier === 7) for (const [x, sc, bottom] of [[100, 0.7, 14], [56, 0.5, 20], [144, 0.5, 20]]) {
-    s += `<path fill="${c}" transform="translate(${x} ${f(bottom - 48 * sc)}) scale(${sc})" d="${FLAME}"/>`;
+  if (name === 'BEAST') for (const k of [-1, 1]) s += poly([[100 + k * 36, 16], [100 + k * 68, -12], [100 + k * 66, 32]], c);
+  const shield = poly([[100, 4], [190, 30], [190, 126], [100, 216], [10, 126], [10, 30]], c);
+  const face = poly([[100, 17], [178, 40], [178, 121], [100, 203], [22, 121], [22, 40]], FACE);
+  if (top) {
+    // The logo breaks out through the top of the shield: a gap is cut from the shield round the diamond.
+    const place = (pts) => pts.map(([x, y]) => [100 + (x - 89.5) * 0.52, 76 + (y - 180) * 0.52]);
+    const gap = place(DIAMOND).map(([x, y]) => `${f(x)} ${f(y)}`).join('L');
+    s += `<mask id="gap" maskUnits="userSpaceOnUse" x="-50" y="-92" width="300" height="320"><rect x="-50" y="-92" width="300" height="320" fill="#fff"/>` +
+      `<path d="M${gap}Z" fill="none" stroke="#000" stroke-width="${f(26 * 0.52)}"/></mask><g mask="url(#gap)">${shield}</g>${face}`;
+    for (const part of [DIAMOND, UPPER, LOWER]) s += poly(place(part), c);
+  } else {
+    s += shield + face;
+    s += `<g transform="translate(100 96)">${emblem(name, c)}</g>`;
   }
-  s += poly([[100, 4], [190, 30], [190, 126], [100, 216], [10, 126], [10, 30]], c);
-  s += poly([[100, 17], [178, 40], [178, 121], [100, 203], [22, 121], [22, 40]], FACE);
-  s += `<g transform="translate(100 96)">${emblem(name, c)}</g>`;
   for (let i = 0; i < stars; i++) {
     const a = (i - (stars - 1) / 2) * 18 * Math.PI / 180;
     s += poly(star(100 + 130 * Math.sin(a), -64 + 130 * (1 - Math.cos(a)), 14, 6), COLOR.BURNA);

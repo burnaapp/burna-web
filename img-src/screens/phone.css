@@ -17,7 +17,7 @@
   --down: #FF5C5C;
   --gold: #FFC733; --silver: #C7CCD6; --bronze: #CC8033;
   --rookie: #6EBEFF; --mover: #2F80FF; --charger: #2EA854; --grinder: #8847FF;
-  --athlete: #D32CE6; --beast: #EB4B4B; --burna: #FFDD00;
+  --athlete: #D32CE6; --beast: #EB4B4B; --burna: #FAFC4D;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: transparent; }

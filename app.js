@@ -49,7 +49,7 @@
   for (var r = 0; r < rises.length; r++) (function (el) { visible(el, function () { el.classList.add('in'); }); })(rises[r]);
 
   // ---- The hero: a rank wall. The badge climbs through the ranks and the page takes each rank's colour.
-  var HERO = [['ROOKIE', '#6EBEFF'], ['MOVER', '#2F80FF'], ['CHARGER', '#2EA854'], ['GRINDER', '#8847FF'], ['ATHLETE', '#D32CE6'], ['BEAST', '#EB4B4B'], ['BURNA', '#FFDD00']];
+  var HERO = [['ROOKIE', '#6EBEFF'], ['MOVER', '#2F80FF'], ['CHARGER', '#2EA854'], ['GRINDER', '#8847FF'], ['ATHLETE', '#D32CE6'], ['BEAST', '#EB4B4B'], ['BURNA', '#FAFC4D']];
   var heroEl = document.querySelector('.hero'), wb = $('wallbadge');
   if (heroEl && wb) {
     var hb = wb.querySelectorAll('img'), hi = 4, ht = null;
@@ -133,7 +133,7 @@
     var RANKS = [
       ['ROOKIE', '#6EBEFF', 'Everyone starts here.', 5], ['MOVER', '#2F80FF', 'You showed up. Keep showing up.', 5],
       ['CHARGER', '#2EA854', 'Steady weeks start to stack.', 5], ['GRINDER', '#8847FF', 'Few players push this hard.', 5],
-      ['ATHLETE', '#D32CE6', 'Near the top of the pack.', 5], ['BEAST', '#EB4B4B', 'Rare air.', 5], ['BURNA', '#FFDD00', 'The top of the league.', 0]
+      ['ATHLETE', '#D32CE6', 'Near the top of the pack.', 5], ['BEAST', '#EB4B4B', 'Rare air.', 5], ['BURNA', '#FAFC4D', 'The top of the league.', 0]
     ];
     var section = $('ranks'), badges = $('rbadge').querySelectorAll('img'), btns = ladder.querySelectorAll('button'), stars = $('rstars').querySelectorAll('i');
     var idx = 4, auto = null, starTimer = null;
