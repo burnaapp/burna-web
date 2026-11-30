@@ -22,7 +22,7 @@ shot() { # file width height scale out.png
 # The app captures are 1206 px wide and the screen is 393 pt, so this scale puts one capture pixel on one rendered pixel.
 SCALE=3.0687
 # Lossless, so coloured titles stay sharp, in three widths so the browser never has to shrink a screen far.
-for s in board workouts rankup friends effort; do
+for s in board workouts rankup friends; do
   shot "screens/$s.html" 413 872 "$SCALE" "$TMP/$s.png"
   cwebp -quiet -lossless -z 9 "$TMP/$s.png" -o "img/screen-$s.webp"
   for w in 620 930; do
