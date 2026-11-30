@@ -191,10 +191,11 @@
 /* ---------- Devices ---------- */
 .flow { margin: 72px auto 0; max-width: 1040px; display: grid; gap: 22px; align-items: center; justify-items: center; }
 .srcs { list-style: none; padding: 0; width: 100%; max-width: 460px; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.srcs li { position: relative; display: grid; grid-template-rows: 56px auto; place-items: center; align-content: center; gap: 14px; }
+.srcs li { position: relative; display: grid; grid-template-rows: 165px auto; place-items: center; align-content: center; gap: 14px; }
 .srcs .ico { width: 56px; height: 56px; color: var(--c); }
+.srcs .watch { width: auto; height: 165px; }
 .srcs .wordmark { grid-row: 1 / -1; width: min(100%, 140px); height: auto; color: #fff; }
-.srcs b { font: 800 clamp(17px, 2vw, 22px)/1 var(--display); text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+.srcs b { font: 800 clamp(17px, 2vw, 22px)/1 var(--display); letter-spacing: .04em; text-align: center; }
 .srcs .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .js .srcs li, .js .hub, .js .dest { opacity: 0; transform: translateY(20px) scale(.8); transition: opacity .4s var(--ease), transform .8s var(--spring); }
 .js .flow.in .srcs li, .js .flow.in .hub, .js .flow.in .dest { opacity: 1; transform: none; }
