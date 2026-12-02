@@ -135,6 +135,8 @@ void main() {
   var U = {}; ['size', 'box', 'dens', 't', 'level', 'amp', 'flash', 'edge', 'rank'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
+  // The pour runs at twice its first pace.
+  var SPEED = 2;
   var CALM = 0.007;
   var fluid = { edges: [2, 2, 2, 2, 2], amp: CALM, flash: 0, level: 0 };
   var rankColor = [0.533, 0.278, 1.0];
@@ -151,7 +153,7 @@ void main() {
 
   var t0 = performance.now(), last = t0, running = false;
   var draw = function (now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = Math.min(0.05, (now - last) / 1000) * SPEED; last = now;
     fluid.amp += (CALM - fluid.amp) * Math.min(1, dt * 2.2);
     fluid.flash *= Math.exp(-dt * 3.4);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -176,7 +178,7 @@ void main() {
   var setItems = function (n) { items.forEach(function (li, i) { li.classList.toggle('on', i < n); li.classList.toggle('now', i === n - 1); }); };
   var ease = function (x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   var script = function (now) {
-    var el = (now - stepAt) / 1000;
+    var el = (now - stepAt) / 1000 * SPEED;
     if (phase === 'pour') {
       if (step >= 0) fluid.level = from + (to - from) * ease(el / 0.9);
       if (el >= (step < 0 ? 0.6 : 1.15)) {
