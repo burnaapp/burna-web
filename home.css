@@ -92,26 +92,6 @@
 .scene-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .scene-head .kicker + .big { margin-top: 14px; }
 .scene-head .lead { margin-inline: auto; }
-.demo { margin: 64px auto 0; max-width: 900px; }
-.demo-top { display: flex; justify-content: center; align-items: center; gap: 18px; }
-.chip { font: 800 28px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
-.dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--track); transition: background .3s; } .dots i.on { background: var(--c); }
-.duo { margin-top: 40px; display: grid; gap: 48px; }
-.pl { position: relative; display: grid; gap: 18px; }
-.pl h3 { font: 600 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.pl .kg { position: absolute; top: -8px; right: 0; font: 800 28px/1 var(--display); letter-spacing: .04em; }
-.cal { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: end; }
-.cal small, .eff small { grid-column: 1 / -1; font: 600 11px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.cal i { display: block; height: 14px; border-radius: 7px; background: var(--track); overflow: hidden; align-self: center; }
-.cal u { display: block; height: 100%; width: 0; border-radius: 7px; background: #8C8C93; transition: width .6s var(--ease); }
-.cal b { font: 800 40px/.9 var(--display); font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
-.eff { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 12px; opacity: .25; transition: opacity .4s; }
-.eff.on { opacity: 1; }
-.eff b { font: 800 clamp(88px, 13vw, 150px)/.85 var(--display); color: var(--fitness); font-variant-numeric: tabular-nums; transform: scale(.86); transform-origin: right bottom; transition: transform .8s var(--spring); }
-.eff.on b { transform: none; }
-.verdict { margin-top: 24px; text-align: center; font: 800 clamp(24px, 3.4vw, 36px)/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--c); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .6s var(--ease); }
-.verdict.on { opacity: 1; transform: none; }
-@media (min-width: 760px) { .duo { grid-template-columns: 1fr 1fr; gap: 0; } .pl { padding: 0 48px; } .pl + .pl { border-left: .5px solid var(--line); } }
 
 /* ---------- Rank stage ---------- */
 .ranks { --c: var(--athlete); }

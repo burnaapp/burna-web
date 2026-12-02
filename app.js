@@ -1,4 +1,4 @@
-// Burna website: the week countdown, the pinned story, the effort demo, the rank stage, the titles, the friends race,
+// Burna website: the week countdown, the pinned story, the rank stage, the titles, the friends race,
 // the welcome crown and sections rising into place. Everything still reads right with no script or with reduced motion.
 
 (function () {
@@ -89,43 +89,6 @@
     addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener('resize', update);
     update();
-  }
-
-  // ---- The effort demo plays by itself: the same session for a lighter and a heavier player, calories differ, effort comes out close.
-  var demo = $('demo');
-  if (demo) {
-    var SESS = [
-      ['30 MIN RUN', [407, 690], [7.4, 7.3]], ['60 MIN RIDE', [500, 850], [9.1, 8.9]], ['45 MIN STRENGTH', [253, 437], [4.6, 4.6]]
-    ], KG = [55, 95], MAXK = 900, si = 0, timers = [];
-    var P = [$('p1'), $('p2')], dots = demo.querySelectorAll('.dots i');
-    var tween = function (el, to, ms, dec) {
-      var t0 = performance.now();
-      (function f(now) { var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toFixed(dec); if (p < 1) requestAnimationFrame(f); })(t0);
-    };
-    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
-    var reset = function () {
-      P.forEach(function (p) { p.querySelector('.cal u').style.transition = 'none'; p.querySelector('.cal u').style.width = '0'; p.querySelector('.cal b').textContent = '0'; p.querySelector('.eff').classList.remove('on'); p.querySelector('.eff b').textContent = '0.0'; });
-      $('dverdict').classList.remove('on');
-    };
-    var play = function () {
-      var S = SESS[si]; reset();
-      $('dsess').textContent = S[0]; dots.forEach(function (d, k) { d.classList.toggle('on', k === si); });
-      later(function () {
-        P.forEach(function (p, k) { var u = p.querySelector('.cal u'); u.style.transition = ''; u.style.width = S[1][k] / MAXK * 100 + '%'; tween(p.querySelector('.cal b'), S[1][k], 600, 0); });
-      }, 120);
-      later(function () { P.forEach(function (p, k) { p.querySelector('.eff').classList.add('on'); tween(p.querySelector('.eff b'), S[2][k], 450, 1); }); }, 750);
-      later(function () { $('dverdict').classList.add('on'); }, 1200);
-      later(function () { si = (si + 1) % SESS.length; play(); }, 3200);
-    };
-    var showEnd = function () {
-      var S = SESS[0]; $('dsess').textContent = S[0];
-      P.forEach(function (p, k) { p.querySelector('.cal u').style.width = S[1][k] / MAXK * 100 + '%'; p.querySelector('.cal b').textContent = S[1][k]; p.querySelector('.eff').classList.add('on'); p.querySelector('.eff b').textContent = S[2][k].toFixed(1); });
-      $('dverdict').classList.add('on');
-    };
-    if (reduce || !('IntersectionObserver' in window)) showEnd();
-    else new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { si = 0; play(); } else { timers.forEach(clearTimeout); timers = []; }
-    }, { threshold: .35 }).observe(demo);
   }
 
   // ---- The rank stage: pick a rank, or let it climb on its own until you do.

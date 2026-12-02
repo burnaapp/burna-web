@@ -182,7 +182,6 @@ h1, h2, h3, p, ul, ol { margin: 0; }
 .rules li { padding: 18px 0; border-bottom: .5px solid var(--line); }
 .rules b { display: block; font: 600 13px/1.4 var(--body); letter-spacing: .16em; text-transform: uppercase; }
 .rules p { margin-top: 4px; color: var(--text-2); }
-#effort .shot { --glow: rgba(250, 252, 77, .12); }
 
 /* The rank ladder, top rank first */
 .ladder { list-style: none; padding: 0; margin-top: 40px; border-top: .5px solid var(--line); }
