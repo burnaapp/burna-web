@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Barlow-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=25">
-<link rel="stylesheet" href="home.css?v=14">
+<link rel="stylesheet" href="home.css?v=16">
 <script>document.documentElement.classList.add('js');addEventListener('load',function(){if(!window.burnaReady)document.documentElement.classList.remove('js')})</script>
 </head>
 <body class="home">
@@ -36,7 +36,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Burna home"><img src="img/logo.svg?v=2" alt="" width="15" height="30"><span>BURNA</span></a>
-    <nav class="nav-links" aria-label="Sections"><a href="#how">How it works</a><a href="#effort">Burn</a><a href="#ranks">Ranks</a><a href="#friends">Friends</a><a href="#titles">Titles</a></nav>
+    <nav class="nav-links" aria-label="Sections"><a href="#how">How it works</a><a href="#effort">Burn</a><a href="#xp">Levels</a><a href="#ranks">Ranks</a><a href="#friends">Friends</a><a href="#titles">Titles</a></nav>
     <a class="btn btn-sm" href="https://apps.apple.com/us/app/burna/id6826509642">Get the app</a>
   </div>
 </header>
@@ -101,6 +101,27 @@
             <div class="eff"><small>Burn</small><b>0.0</b></div></div>
         </div>
         <p class="verdict" id="dverdict">Same session. Same score.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene xp" id="xp" style="--c:#6BFF14">
+    <div class="wrap">
+      <div class="scene-head rise">
+        <p class="kicker">Never lose progress</p>
+        <h2 class="big">Level up. <span class="y">Every week.</span></h2>
+        <p class="lead">Every week you play pours XP into your level. Showing up counts most, and XP never goes down.</p>
+      </div>
+      <div class="xp-stage rise" role="img" aria-label="A tube of liquid metal fills with XP: the week, the podium, workouts, a streak and a rank up.">
+        <div class="xp-top"><b id="xplv">LEVEL 7</b><span><i>+</i><b id="xpn">0</b> XP</span></div>
+        <div class="xp-tube"><canvas id="xptube" aria-hidden="true"></canvas></div>
+        <ul class="xp-legend" aria-hidden="true">
+          <li style="--k:#CCD6EB"><i></i>Finished the week</li>
+          <li style="--k:#FFB314"><i></i>Podium</li>
+          <li style="--k:#6BFF14"><i></i>Workouts</li>
+          <li style="--k:#1ACCFF"><i></i>Streak</li>
+          <li style="--k:#8847FF"><i></i>Rank up</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -203,5 +224,6 @@
 </footer>
 
 <script src="app.js?v=30" defer></script>
+<script src="xp.js?v=1" defer></script>
 </body>
 </html>
