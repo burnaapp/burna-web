@@ -233,3 +233,20 @@
 .lane2 .av img { transition: transform .3s var(--spring), box-shadow .3s; }
 .won .lane2.first .av img { transform: scale(1.35); box-shadow: 0 0 0 2px #FAFC4D; }
 @media (max-width: 520px) { .lane2 { grid-template-columns: 62px 1fr 48px; gap: 10px; } .lane2 .nm { font-size: 17px; } .lane2 .ef { font-size: 24px; } }
+
+/* ---------- XP tube ---------- */
+.xp-stage { margin: 56px auto 0; width: min(560px, 100%); display: grid; gap: 22px; }
+.xp-top { display: flex; align-items: baseline; justify-content: space-between; font: 800 clamp(26px, 5vw, 38px)/1 var(--display); letter-spacing: .04em; }
+.xp-top span { color: var(--c); font-variant-numeric: tabular-nums; }
+.xp-top span i { font-style: normal; }
+.xp-stage.up .xp-top #xplv { color: var(--c); }
+.xp-tube { position: relative; height: 66px; margin: 6px 0; }
+.xp-tube canvas { position: absolute; left: -40px; top: -40px; pointer-events: none; }
+.xp-stage.flat .xp-tube { border-radius: 33px; background: linear-gradient(90deg, #CCD6EB, #FFB314 30%, #6BFF14 60%, #1ACCFF 76%, #8847FF 93%, #26262B 93%); }
+.xp-legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+.xp-legend li { display: flex; align-items: center; gap: 8px; font: 600 14px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+.xp-legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--track); transition: background .3s, box-shadow .3s; }
+.xp-legend li.on { color: var(--text-2); }
+.xp-legend li.on i { background: var(--k); }
+.xp-legend li.now { color: #fff; }
+.xp-legend li.now i { box-shadow: 0 0 12px var(--k); }
